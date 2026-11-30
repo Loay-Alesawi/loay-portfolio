@@ -97,7 +97,7 @@ document.querySelectorAll('.gcard').forEach(c=>{c.addEventListener('mousemove',e
 
 // === Certificate Modal ===
 const modal=document.getElementById('certModal'),mImg=document.getElementById('modalImg'),mClose=document.getElementById('modalClose');
-document.querySelectorAll('.cert-card, .edu-cert-btn').forEach(c=>{c.addEventListener('click',()=>{mImg.src=c.dataset.cert;modal.classList.add('active')})});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-cert]');if(c&&mImg&&modal){mImg.src=c.dataset.cert;modal.classList.add('active')}});
 mClose.addEventListener('click',()=>modal.classList.remove('active'));
 modal.querySelector('.modal-bg').addEventListener('click',()=>modal.classList.remove('active'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('active')});
