@@ -55,8 +55,8 @@ function setLang(l){
       else el.innerHTML=v;
     }
   });
-  const cvBtn=document.querySelector('a[download]');
-  if(cvBtn)cvBtn.href=l==='ar'?'assets/Loay-Alesawi-CV-AR.pdf':'assets/Loay-Alesawi-CV-EN.pdf';
+  const cvBtn=document.getElementById('cvDownloadBtn');
+  if(cvBtn)cvBtn.href=l==='ar'?'assets/Loay-Alesawi-CV-AR.pdf':'assets/Luay_Alaysuy_CV.pdf';
 }
 setLang(lang);
 lb.addEventListener('click',()=>setLang(lang==='en'?'ar':'en'));
@@ -97,7 +97,7 @@ document.querySelectorAll('.gcard').forEach(c=>{c.addEventListener('mousemove',e
 
 // === Certificate Modal ===
 const modal=document.getElementById('certModal'),mImg=document.getElementById('modalImg'),mClose=document.getElementById('modalClose');
-document.querySelectorAll('.cert-card').forEach(c=>{c.addEventListener('click',()=>{mImg.src=c.dataset.cert;modal.classList.add('active')})});
+document.querySelectorAll('.cert-card, .edu-cert-btn').forEach(c=>{c.addEventListener('click',()=>{mImg.src=c.dataset.cert;modal.classList.add('active')})});
 mClose.addEventListener('click',()=>modal.classList.remove('active'));
 modal.querySelector('.modal-bg').addEventListener('click',()=>modal.classList.remove('active'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('active')});

@@ -433,3 +433,7 @@ body{font-family:var(--font);background:var(--bg1);color:var(--tx1);overflow-x:h
 
 /* Text selection */
 ::selection{background:rgba(0,212,255,0.3);color:var(--tx1)}
+
+/* Education Certificate Actions */
+.edu-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.edu-actions .btn{padding:11px 22px;font-size:.88rem}
