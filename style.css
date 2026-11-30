@@ -437,3 +437,58 @@ body{font-family:var(--font);background:var(--bg1);color:var(--tx1);overflow-x:h
 /* Education Certificate Actions */
 .edu-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
 .edu-actions .btn{padding:11px 22px;font-size:.88rem}
+
+/* ===== TECHNICAL / NOC HUD THEME ===== */
+body{
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(0,212,255,0.04) 0%, transparent 40%),
+    radial-gradient(circle at 85% 75%, rgba(108,59,235,0.05) 0%, transparent 40%),
+    linear-gradient(rgba(0,212,255,0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.018) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+[data-theme="light"] body{
+  background-image:
+    linear-gradient(rgba(20,60,150,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20,60,150,0.03) 1px, transparent 1px);
+  background-size: 48px 48px, 48px 48px;
+}
+.nav-link{font-family:'JetBrains Mono',monospace;font-size:.82rem;letter-spacing:.4px}
+.sec-tag{font-family:'JetBrains Mono',monospace;letter-spacing:1.5px;border-color:rgba(0,212,255,0.25);box-shadow:0 0 18px rgba(0,212,255,0.08)}
+
+/* Live System Online LED */
+.sys-dot{width:8px;height:8px;border-radius:50%;background:#10b981;display:inline-block;box-shadow:0 0 8px #10b981,0 0 14px rgba(16,185,129,0.5);animation:sysBlink 2s ease-in-out infinite;flex-shrink:0}
+@keyframes sysBlink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.85)}}
+.mono-tag{font-family:'JetBrains Mono',monospace;font-weight:600;color:#10b981;font-size:.8rem}
+
+/* Hero Photo HUD Pill */
+.photo-hud{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);z-index:4;display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:50px;background:rgba(10,14,32,0.92);border:1px solid rgba(0,212,255,0.35);font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:600;color:var(--c1);letter-spacing:1px;white-space:nowrap;backdrop-filter:blur(10px);box-shadow:0 8px 20px rgba(0,0,0,0.35)}
+[data-theme="light"] .photo-hud{background:rgba(255,255,255,0.95);color:#0284c7}
+
+/* Segmented Tech Skill Bars */
+.sbar{height:6px;border-radius:3px;position:relative;background:rgba(0,212,255,0.08)}
+.sfill{border-radius:3px;background:repeating-linear-gradient(90deg,var(--c1) 0 10px,transparent 10px 12px),var(--grad)}
+
+/* Interactive CLI Terminal */
+.cli-terminal{margin-top:24px;border-radius:12px;background:#070b18;border:1px solid rgba(0,212,255,0.22);box-shadow:0 16px 40px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.05);overflow:hidden;font-family:'JetBrains Mono',monospace;text-align:left}
+.cli-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:rgba(255,255,255,0.03);border-bottom:1px solid rgba(0,212,255,0.12);flex-wrap:wrap}
+.cli-dots{display:flex;gap:6px}
+.cli-dots span{width:10px;height:10px;border-radius:50%}
+.cli-dots span:nth-child(1){background:#ef4444}
+.cli-dots span:nth-child(2){background:#f59e0b}
+.cli-dots span:nth-child(3){background:#10b981}
+.cli-title{font-size:.74rem;color:#7c8db5}
+.cli-quick{display:flex;gap:6px;flex-wrap:wrap}
+.cli-chip{background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.22);color:#00d4ff;font-family:inherit;font-size:.7rem;padding:3px 9px;border-radius:6px;cursor:pointer;transition:var(--tr)}
+.cli-chip:hover{background:rgba(0,212,255,0.2);transform:translateY(-1px)}
+.cli-body{padding:14px;max-height:190px;overflow-y:auto;font-size:.78rem;line-height:1.65;color:#cbd5e1}
+.cli-line{color:#e2e8f0;margin-top:4px}
+.cli-prompt{color:#10b981;font-weight:600;margin-right:6px}
+.cli-out{color:#94a3b8;padding-left:10px;border-left:2px solid rgba(0,212,255,0.25);margin:3px 0 8px}
+.cli-out.ok{color:#34d399;border-left-color:#10b981}
+.cli-input-row{display:flex;align-items:center;padding:8px 14px;border-top:1px solid rgba(0,212,255,0.12);background:rgba(0,0,0,0.25)}
+.cli-input-row input{flex:1;background:transparent;border:none;outline:none;color:#e2e8f0;font-family:inherit;font-size:.78rem;min-width:0}
+.cli-input-row input::placeholder{color:#475569}
+
+/* Subtle HUD top accent on cards */
+.tl-date,.ptag{font-family:'JetBrains Mono',monospace}
