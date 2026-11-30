@@ -3,7 +3,7 @@ const canvas=document.getElementById('particleCanvas'),ctx=canvas.getContext('2d
 let particles=[],mouse={x:-1e3,y:-1e3};
 function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
 resize();addEventListener('resize',resize);
-function getPC(){return document.documentElement.dataset.theme==='light'?{r:20,g:60,b:150}:{r:0,g:212,b:255}}
+function getPC(){return document.documentElement.dataset.theme==='light'?{r:20,g:60,b:150}:{r:56,g:189,b:248}}
 class P{constructor(){this.reset()}reset(){this.x=Math.random()*canvas.width;this.y=Math.random()*canvas.height;this.s=Math.random()*2+.5;this.sx=(Math.random()-.5)*.4;this.sy=(Math.random()-.5)*.4;this.o=Math.random()*.5+.1}update(){this.x+=this.sx;this.y+=this.sy;const dx=mouse.x-this.x,dy=mouse.y-this.y,d=Math.sqrt(dx*dx+dy*dy);if(d<150){const f=(150-d)/150;this.x-=dx*f*.02;this.y-=dy*f*.02}if(this.x<0||this.x>canvas.width||this.y<0||this.y>canvas.height)this.reset()}draw(){const c=getPC();ctx.beginPath();ctx.arc(this.x,this.y,this.s,0,Math.PI*2);ctx.fillStyle=`rgba(${c.r},${c.g},${c.b},${this.o})`;ctx.fill()}}
 function initP(){particles=[];const n=Math.min(80,Math.floor(canvas.width*canvas.height/16000));for(let i=0;i<n;i++)particles.push(new P)}initP();
 function anim(){ctx.clearRect(0,0,canvas.width,canvas.height);const c=getPC();particles.forEach(p=>{p.update();p.draw()});for(let i=0;i<particles.length;i++)for(let j=i+1;j<particles.length;j++){const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<120){ctx.beginPath();ctx.strokeStyle=`rgba(${c.r},${c.g},${c.b},${.06*(1-d/120)})`;ctx.lineWidth=.5;ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.stroke()}}requestAnimationFrame(anim)}anim();
