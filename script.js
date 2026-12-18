@@ -62,8 +62,8 @@ setLang(lang);
 lb.addEventListener('click',()=>setLang(lang==='en'?'ar':'en'));
 
 // === Typewriter ===
-const titles_en=['IT Support Specialist','POS & Field IT Specialist','Network & Security Specialist'];
-const titles_ar=['أخصائي دعم فني','أخصائي أنظمة نقاط البيع','أخصائي شبكات وأمن معلومات'];
+const titles_en=['IT Support & Network Specialist','POS & Field IT Specialist','Network & Security Specialist'];
+const titles_ar=['أخصائي دعم فني وشبكات','أخصائي أنظمة نقاط البيع','أخصائي شبكات وأمن معلومات'];
 let ti=0,ci2=0,del=false;const tw=document.getElementById('typewriter');
 function type(){const titles=lang==='ar'?titles_ar:titles_en;const c=titles[ti];if(del){tw.textContent=c.substring(0,ci2--);if(ci2<0){del=false;ti=(ti+1)%titles.length;setTimeout(type,400);return}setTimeout(type,30)}else{tw.textContent=c.substring(0,ci2++);if(ci2>c.length){del=true;setTimeout(type,2e3);return}setTimeout(type,70)}}type();
 
