@@ -56,7 +56,7 @@ function setLang(l){
     }
   });
   const cvBtn=document.getElementById('cvDownloadBtn');
-  if(cvBtn)cvBtn.href=l==='ar'?'assets/Loay-Alesawi-CV-AR.pdf':'assets/Luay_Alaysuy_CV.pdf';
+  if(cvBtn)cvBtn.href='assets/Luay_Alaysuy_CV.pdf';
 }
 setLang(lang);
 lb.addEventListener('click',()=>setLang(lang==='en'?'ar':'en'));
