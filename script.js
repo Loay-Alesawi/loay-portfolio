@@ -165,7 +165,7 @@ cForm.addEventListener('submit',async e=>{
   document.addEventListener('keydown', dismissIntro, { once: true });
 
   // Auto-dismiss smoothly right after "Welcome." -> "Luay Alaysuy" completes
-  setTimeout(dismissIntro, 2250);
+  setTimeout(dismissIntro, 2850);
 })();
 
 // === Back to Top ===

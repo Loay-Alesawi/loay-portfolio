@@ -359,12 +359,12 @@ body{font-family:var(--font);background:var(--bg1);color:var(--tx1);overflow-x:h
 }
 .welcome-stage {
   position: relative;
-  height: 92px;
-  min-width: min(440px, 86vw);
+  width: min(680px, 92vw);
+  min-height: 140px;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow: visible;
 }
 .welcome-phrase {
   position: absolute;
@@ -373,30 +373,35 @@ body{font-family:var(--font);background:var(--bg1);color:var(--tx1);overflow-x:h
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
+  padding: 12px 8px;
   will-change: transform, opacity;
 }
 .welcome-hello {
   font-size: clamp(2.1rem, 6vw, 3.6rem);
   font-weight: 800;
-  letter-spacing: -0.03em;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
   color: var(--tx1);
   opacity: 0;
-  transform: translateY(34px);
-  animation: welcomeHelloSeq 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+  transform: translateY(28px);
+  animation: welcomeHelloSeq 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
 }
 .welcome-dot {
   color: #10b981;
 }
 .welcome-name {
   opacity: 0;
-  transform: translateY(36px);
-  animation: welcomeNameIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
+  transform: translateY(28px);
+  animation: welcomeNameIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 1.15s forwards;
 }
 .welcome-name-text {
-  font-size: clamp(2rem, 5.8vw, 3.5rem);
+  font-size: clamp(1.9rem, 5.5vw, 3.4rem);
   font-weight: 900;
-  letter-spacing: -0.03em;
+  line-height: 1.28;
+  padding: 0.06em 0.1em 0.14em;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
   background: linear-gradient(120deg, var(--tx1) 15%, #34d399 55%, var(--tx1) 90%);
   background-size: 200% auto;
   -webkit-background-clip: text;
@@ -406,7 +411,8 @@ body{font-family:var(--font);background:var(--bg1);color:var(--tx1);overflow-x:h
 }
 .welcome-role {
   font-family: 'JetBrains Mono', monospace;
-  font-size: clamp(0.75rem, 2.2vw, 0.92rem);
+  font-size: clamp(0.72rem, 2.2vw, 0.92rem);
+  line-height: 1.4;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--tx2);
@@ -423,7 +429,7 @@ body{font-family:var(--font);background:var(--bg1);color:var(--tx1);overflow-x:h
   height: 100%;
   border-radius: 99px;
   background: linear-gradient(90deg, #059669, #34d399);
-  animation: welcomeProgress 2.15s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: welcomeProgress 2.75s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 .welcome-hint {
   font-size: 0.72rem;
