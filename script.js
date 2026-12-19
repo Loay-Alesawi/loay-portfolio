@@ -138,16 +138,35 @@ cForm.addEventListener('submit',async e=>{
   setTimeout(()=>fMsg.style.display='none',5000);
 });
 
-// === Loader ===
-function hideLoader() {
+// === Welcome Intro / Loader ===
+(function initWelcomeIntro() {
   const loader = document.getElementById('loader');
-  if(loader) {
-    loader.classList.add('hidden');
-    setTimeout(() => { loader.style.display = 'none'; }, 600);
+  if (!loader) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const alreadyShown = sessionStorage.getItem('introShown') === '1';
+
+  if (prefersReduced || alreadyShown) {
+    loader.classList.add('instant-hide');
+    return;
   }
-}
-window.addEventListener('load', hideLoader);
-setTimeout(hideLoader, 1500);
+
+  let closed = false;
+  function dismissIntro() {
+    if (closed) return;
+    closed = true;
+    sessionStorage.setItem('introShown', '1');
+    loader.classList.add('hidden');
+    setTimeout(() => { loader.style.display = 'none'; }, 800);
+  }
+
+  // Click/tap anywhere or press any key to skip immediately
+  loader.addEventListener('click', dismissIntro);
+  document.addEventListener('keydown', dismissIntro, { once: true });
+
+  // Auto-dismiss smoothly right after "Welcome." -> "Luay Alaysuy" completes
+  setTimeout(dismissIntro, 2250);
+})();
 
 // === Back to Top ===
 const btt = document.getElementById('backToTop');

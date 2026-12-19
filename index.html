@@ -17,14 +17,26 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=20261208">
+    <link rel="stylesheet" href="style.css?v=20261219b">
 </head>
 <body>
 <!-- Progress Bar -->
 <div class="scroll-progress" id="scrollProgress"></div>
-<!-- Loader -->
-<div class="loader-wrapper" id="loader">
-  <div class="loader"><span class="logo-b">&lt;</span>LA<span class="logo-b">/&gt;</span></div>
+<!-- Welcome Intro / Loader -->
+<div class="loader-wrapper" id="loader" role="presentation">
+  <div class="welcome-glow"></div>
+  <div class="welcome-inner">
+    <img src="favicon.svg?v=20261219" alt="LA" class="welcome-logo">
+    <div class="welcome-stage">
+      <div class="welcome-phrase welcome-hello">Welcome<span class="welcome-dot">.</span></div>
+      <div class="welcome-phrase welcome-name">
+        <span class="welcome-name-text">Luay Alaysuy</span>
+        <span class="welcome-role">IT Support &amp; Network Specialist</span>
+      </div>
+    </div>
+    <div class="welcome-line"><div class="welcome-line-fill"></div></div>
+    <span class="welcome-hint">Tap anywhere to skip</span>
+  </div>
 </div>
 <div class="cursor-glow" id="cursorGlow"></div>
 <canvas id="particleCanvas"></canvas>
@@ -387,6 +399,6 @@
     </div>
   </div>
 </footer>
-<script src="script.js?v=20261219"></script>
+<script src="script.js?v=20261219b"></script>
 </body>
 </html>
